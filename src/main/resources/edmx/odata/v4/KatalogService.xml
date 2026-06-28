@@ -1,0 +1,3180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="KatalogService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Items" EntityType="KatalogService.Items">
+          <NavigationPropertyBinding Path="parent" Target="Items"/>
+          <NavigationPropertyBinding Path="children" Target="Items"/>
+          <NavigationPropertyBinding Path="externalIds" Target="ItemExternalIds"/>
+          <NavigationPropertyBinding Path="artwork" Target="ItemArtwork"/>
+          <NavigationPropertyBinding Path="artworkData" Target="ItemArtworkData"/>
+          <NavigationPropertyBinding Path="assets" Target="PlaybackAssets"/>
+          <NavigationPropertyBinding Path="subtitles" Target="SubtitleAssets"/>
+          <NavigationPropertyBinding Path="segments" Target="MediaSegments"/>
+          <NavigationPropertyBinding Path="trailerLinks" Target="ItemTrailerLinks"/>
+          <NavigationPropertyBinding Path="processingSteps" Target="ItemProcessingSteps"/>
+          <NavigationPropertyBinding Path="overallStatus" Target="ItemOverallStatus"/>
+          <NavigationPropertyBinding Path="genres" Target="ItemGenres"/>
+          <NavigationPropertyBinding Path="people" Target="ItemPeople"/>
+          <NavigationPropertyBinding Path="tags" Target="ItemTags"/>
+        </EntitySet>
+        <EntitySet Name="ScanJobs" EntityType="KatalogService.ScanJobs"/>
+        <EntitySet Name="Genres" EntityType="KatalogService.Genres"/>
+        <EntitySet Name="People" EntityType="KatalogService.People"/>
+        <EntitySet Name="ItemGenres" EntityType="KatalogService.ItemGenres">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+          <NavigationPropertyBinding Path="genre" Target="Genres"/>
+        </EntitySet>
+        <EntitySet Name="ItemPeople" EntityType="KatalogService.ItemPeople">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+          <NavigationPropertyBinding Path="person" Target="People"/>
+        </EntitySet>
+        <EntitySet Name="ItemTags" EntityType="KatalogService.ItemTags">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="ItemArtwork" EntityType="KatalogService.ItemArtwork">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="ItemExternalIds" EntityType="KatalogService.ItemExternalIds">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="PlaybackAssets" EntityType="KatalogService.PlaybackAssets">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="SubtitleAssets" EntityType="KatalogService.SubtitleAssets">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="MediaSegments" EntityType="KatalogService.MediaSegments">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="ItemChapters" EntityType="KatalogService.ItemChapters">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="ItemTrailerLinks" EntityType="KatalogService.ItemTrailerLinks">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="ItemProcessingSteps" EntityType="KatalogService.ItemProcessingSteps">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="ItemOverallStatus" EntityType="KatalogService.ItemOverallStatus">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+        <EntitySet Name="EnrichmentStatusCodes" EntityType="KatalogService.EnrichmentStatusCodes"/>
+        <EntitySet Name="Settings" EntityType="KatalogService.Settings"/>
+        <EntitySet Name="Movies" EntityType="KatalogService.Movies">
+          <NavigationPropertyBinding Path="parent" Target="Movies"/>
+          <NavigationPropertyBinding Path="children" Target="Movies"/>
+          <NavigationPropertyBinding Path="externalIds" Target="ItemExternalIds"/>
+          <NavigationPropertyBinding Path="artwork" Target="ItemArtwork"/>
+          <NavigationPropertyBinding Path="artworkData" Target="ItemArtworkData"/>
+          <NavigationPropertyBinding Path="assets" Target="PlaybackAssets"/>
+          <NavigationPropertyBinding Path="subtitles" Target="SubtitleAssets"/>
+          <NavigationPropertyBinding Path="segments" Target="MediaSegments"/>
+          <NavigationPropertyBinding Path="trailerLinks" Target="ItemTrailerLinks"/>
+          <NavigationPropertyBinding Path="processingSteps" Target="ItemProcessingSteps"/>
+          <NavigationPropertyBinding Path="overallStatus" Target="ItemOverallStatus"/>
+          <NavigationPropertyBinding Path="genres" Target="ItemGenres"/>
+          <NavigationPropertyBinding Path="people" Target="ItemPeople"/>
+          <NavigationPropertyBinding Path="tags" Target="ItemTags"/>
+        </EntitySet>
+        <EntitySet Name="Series" EntityType="KatalogService.Series">
+          <NavigationPropertyBinding Path="parent" Target="Series"/>
+          <NavigationPropertyBinding Path="children" Target="Episodes"/>
+          <NavigationPropertyBinding Path="externalIds" Target="ItemExternalIds"/>
+          <NavigationPropertyBinding Path="artwork" Target="ItemArtwork"/>
+          <NavigationPropertyBinding Path="artworkData" Target="ItemArtworkData"/>
+          <NavigationPropertyBinding Path="assets" Target="PlaybackAssets"/>
+          <NavigationPropertyBinding Path="subtitles" Target="SubtitleAssets"/>
+          <NavigationPropertyBinding Path="segments" Target="MediaSegments"/>
+          <NavigationPropertyBinding Path="trailerLinks" Target="ItemTrailerLinks"/>
+          <NavigationPropertyBinding Path="processingSteps" Target="ItemProcessingSteps"/>
+          <NavigationPropertyBinding Path="overallStatus" Target="ItemOverallStatus"/>
+          <NavigationPropertyBinding Path="genres" Target="ItemGenres"/>
+          <NavigationPropertyBinding Path="people" Target="ItemPeople"/>
+          <NavigationPropertyBinding Path="tags" Target="ItemTags"/>
+        </EntitySet>
+        <EntitySet Name="Episodes" EntityType="KatalogService.Episodes">
+          <NavigationPropertyBinding Path="parent" Target="Episodes"/>
+          <NavigationPropertyBinding Path="children" Target="Episodes"/>
+          <NavigationPropertyBinding Path="externalIds" Target="ItemExternalIds"/>
+          <NavigationPropertyBinding Path="artwork" Target="ItemArtwork"/>
+          <NavigationPropertyBinding Path="artworkData" Target="ItemArtworkData"/>
+          <NavigationPropertyBinding Path="assets" Target="PlaybackAssets"/>
+          <NavigationPropertyBinding Path="subtitles" Target="SubtitleAssets"/>
+          <NavigationPropertyBinding Path="segments" Target="MediaSegments"/>
+          <NavigationPropertyBinding Path="trailerLinks" Target="ItemTrailerLinks"/>
+          <NavigationPropertyBinding Path="processingSteps" Target="ItemProcessingSteps"/>
+          <NavigationPropertyBinding Path="overallStatus" Target="ItemOverallStatus"/>
+          <NavigationPropertyBinding Path="genres" Target="ItemGenres"/>
+          <NavigationPropertyBinding Path="people" Target="ItemPeople"/>
+          <NavigationPropertyBinding Path="tags" Target="ItemTags"/>
+        </EntitySet>
+        <EntitySet Name="Albums" EntityType="KatalogService.Albums">
+          <NavigationPropertyBinding Path="parent" Target="Albums"/>
+          <NavigationPropertyBinding Path="children" Target="Albums"/>
+          <NavigationPropertyBinding Path="externalIds" Target="ItemExternalIds"/>
+          <NavigationPropertyBinding Path="artwork" Target="ItemArtwork"/>
+          <NavigationPropertyBinding Path="artworkData" Target="ItemArtworkData"/>
+          <NavigationPropertyBinding Path="assets" Target="PlaybackAssets"/>
+          <NavigationPropertyBinding Path="subtitles" Target="SubtitleAssets"/>
+          <NavigationPropertyBinding Path="segments" Target="MediaSegments"/>
+          <NavigationPropertyBinding Path="trailerLinks" Target="ItemTrailerLinks"/>
+          <NavigationPropertyBinding Path="processingSteps" Target="ItemProcessingSteps"/>
+          <NavigationPropertyBinding Path="overallStatus" Target="ItemOverallStatus"/>
+          <NavigationPropertyBinding Path="genres" Target="ItemGenres"/>
+          <NavigationPropertyBinding Path="people" Target="ItemPeople"/>
+          <NavigationPropertyBinding Path="tags" Target="ItemTags"/>
+        </EntitySet>
+        <EntitySet Name="ItemArtworkData" EntityType="KatalogService.ItemArtworkData">
+          <NavigationPropertyBinding Path="item" Target="Items"/>
+        </EntitySet>
+      </EntityContainer>
+      <EntityType Name="Items">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="type" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="255" Nullable="false"/>
+        <Property Name="sortTitle" Type="Edm.String" MaxLength="255"/>
+        <Property Name="year" Type="Edm.Int32"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="rating" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="durationMs" Type="Edm.Int64"/>
+        <NavigationProperty Name="parent" Type="KatalogService.Items" Partner="children">
+          <ReferentialConstraint Property="parent_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="parent_ID" Type="Edm.Guid"/>
+        <NavigationProperty Name="children" Type="Collection(KatalogService.Items)" Partner="parent"/>
+        <Property Name="seasonNumber" Type="Edm.Int32"/>
+        <Property Name="episodeNumber" Type="Edm.Int32"/>
+        <Property Name="tagline" Type="Edm.String" MaxLength="500"/>
+        <NavigationProperty Name="externalIds" Type="Collection(KatalogService.ItemExternalIds)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artwork" Type="Collection(KatalogService.ItemArtwork)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artworkData" Type="Collection(KatalogService.ItemArtworkData)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="assets" Type="Collection(KatalogService.PlaybackAssets)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="subtitles" Type="Collection(KatalogService.SubtitleAssets)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="segments" Type="Collection(KatalogService.MediaSegments)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="trailerLinks" Type="Collection(KatalogService.ItemTrailerLinks)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="processingSteps" Type="Collection(KatalogService.ItemProcessingSteps)" Partner="item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="overallStatus" Type="KatalogService.ItemOverallStatus" Partner="item">
+          <ReferentialConstraint Property="ID" ReferencedProperty="item_ID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="genres" Type="Collection(KatalogService.ItemGenres)" Partner="item"/>
+        <NavigationProperty Name="people" Type="Collection(KatalogService.ItemPeople)" Partner="item"/>
+        <NavigationProperty Name="tags" Type="Collection(KatalogService.ItemTags)" Partner="item"/>
+        <Property Name="posterUrl" Type="Edm.String"/>
+        <Property Name="backdropUrl" Type="Edm.String"/>
+        <Property Name="runtimeMin" Type="Edm.Int32"/>
+        <Property Name="yearText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ScanJobs">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="source" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="status" Type="Edm.String" MaxLength="20" Nullable="false" DefaultValue="queued"/>
+        <Property Name="startedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="finishedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="errorMessage" Type="Edm.String"/>
+        <Property Name="filesSeen" Type="Edm.Int32" DefaultValue="0"/>
+        <Property Name="itemsInserted" Type="Edm.Int32" DefaultValue="0"/>
+        <Property Name="itemsUpdated" Type="Edm.Int32" DefaultValue="0"/>
+      </EntityType>
+      <EntityType Name="Genres">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="name" Type="Edm.String" MaxLength="80" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="People">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="name" Type="Edm.String" MaxLength="255" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="ItemGenres">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="genres">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="genre" Type="KatalogService.Genres" Nullable="false">
+          <ReferentialConstraint Property="genre_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="genre_ID" Type="Edm.Guid" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="ItemPeople">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="people">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="person" Type="KatalogService.People" Nullable="false">
+          <ReferentialConstraint Property="person_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="person_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="role" Type="Edm.String" MaxLength="40" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="ItemTags">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="tags">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="tag" Type="Edm.String" MaxLength="120" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="ItemArtwork">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="artwork">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="kind" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="url" Type="Edm.String" MaxLength="2048" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="ItemExternalIds">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="externalIds">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="source" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="externalId" Type="Edm.String" MaxLength="120" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="PlaybackAssets">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="assets">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="path" Type="Edm.String" MaxLength="2048" Nullable="false"/>
+        <Property Name="codec" Type="Edm.String" MaxLength="40"/>
+        <Property Name="resolution" Type="Edm.String" MaxLength="40"/>
+        <Property Name="bitrateKbps" Type="Edm.Int32"/>
+        <Property Name="sizeBytes" Type="Edm.Int64"/>
+        <Property Name="hash" Type="Edm.String" MaxLength="160"/>
+        <Property Name="isPrimary" Type="Edm.Boolean" DefaultValue="false"/>
+        <Property Name="kind" Type="Edm.String" MaxLength="20" DefaultValue="primary"/>
+        <Property Name="sizeMB" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="SubtitleAssets">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="subtitles">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="path" Type="Edm.String" MaxLength="2048" Nullable="false"/>
+        <Property Name="format" Type="Edm.String" MaxLength="10"/>
+        <Property Name="lang" Type="Edm.String" MaxLength="10"/>
+        <Property Name="label" Type="Edm.String" MaxLength="120"/>
+        <Property Name="isDefault" Type="Edm.Boolean" DefaultValue="false"/>
+      </EntityType>
+      <EntityType Name="MediaSegments">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="segments">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="kind" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="startMs" Type="Edm.Int64" Nullable="false"/>
+        <Property Name="endMs" Type="Edm.Int64" Nullable="false"/>
+        <Property Name="source" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="confidence" Type="Edm.Decimal" Precision="3" Scale="2"/>
+        <Property Name="label" Type="Edm.String" MaxLength="120"/>
+      </EntityType>
+      <EntityType Name="ItemChapters">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="startMs" Type="Edm.Int64" Nullable="false"/>
+        <Property Name="endMs" Type="Edm.Int64" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="120"/>
+        <Property Name="ordinal" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="ItemTrailerLinks">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="trailerLinks">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="source" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="site" Type="Edm.String" MaxLength="40"/>
+        <Property Name="externalId" Type="Edm.String" MaxLength="120"/>
+        <Property Name="url" Type="Edm.String" MaxLength="2048" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="255"/>
+        <Property Name="durationSec" Type="Edm.Int32"/>
+        <Property Name="publishedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="downloadedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="localPath" Type="Edm.String" MaxLength="2048"/>
+      </EntityType>
+      <EntityType Name="ItemProcessingSteps">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="processingSteps">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="step" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="status" Type="Edm.String" MaxLength="20" Nullable="false" DefaultValue="pending"/>
+        <Property Name="startedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="finishedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="attempts" Type="Edm.Int32" DefaultValue="0"/>
+        <Property Name="error" Type="Edm.String" MaxLength="500"/>
+        <Property Name="details" Type="Edm.String"/>
+        <Property Name="statusCriticality" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="ItemOverallStatus">
+        <Key>
+          <PropertyRef Name="item_ID"/>
+        </Key>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Partner="overallStatus">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="overallStatus" Type="Edm.String" MaxLength="20"/>
+        <Property Name="doneCount" Type="Edm.Int32"/>
+        <Property Name="pendingCount" Type="Edm.Int32"/>
+        <Property Name="failedCount" Type="Edm.Int32"/>
+        <Property Name="inProgressCount" Type="Edm.Int32"/>
+        <Property Name="notApplicableCount" Type="Edm.Int32"/>
+        <Property Name="totalSteps" Type="Edm.Int32"/>
+        <Property Name="lastStepFinishedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+      </EntityType>
+      <EntityType Name="EnrichmentStatusCodes">
+        <Key>
+          <PropertyRef Name="code"/>
+        </Key>
+        <Property Name="code" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="name" Type="Edm.String" MaxLength="40"/>
+      </EntityType>
+      <EntityType Name="Settings">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="key" Type="Edm.String" MaxLength="120" Nullable="false"/>
+        <Property Name="valueText" Type="Edm.String" MaxLength="2000" Nullable="false" DefaultValue=""/>
+        <Property Name="valueType" Type="Edm.String" MaxLength="20" Nullable="false" DefaultValue="string"/>
+        <Property Name="description" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Movies">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="type" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="255" Nullable="false"/>
+        <Property Name="sortTitle" Type="Edm.String" MaxLength="255"/>
+        <Property Name="year" Type="Edm.Int32"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="rating" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="durationMs" Type="Edm.Int64"/>
+        <NavigationProperty Name="parent" Type="KatalogService.Movies" Partner="children">
+          <ReferentialConstraint Property="parent_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="parent_ID" Type="Edm.Guid"/>
+        <NavigationProperty Name="children" Type="Collection(KatalogService.Movies)" Partner="parent"/>
+        <Property Name="seasonNumber" Type="Edm.Int32"/>
+        <Property Name="episodeNumber" Type="Edm.Int32"/>
+        <Property Name="tagline" Type="Edm.String" MaxLength="500"/>
+        <NavigationProperty Name="externalIds" Type="Collection(KatalogService.ItemExternalIds)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artwork" Type="Collection(KatalogService.ItemArtwork)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artworkData" Type="Collection(KatalogService.ItemArtworkData)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="assets" Type="Collection(KatalogService.PlaybackAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="subtitles" Type="Collection(KatalogService.SubtitleAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="segments" Type="Collection(KatalogService.MediaSegments)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="trailerLinks" Type="Collection(KatalogService.ItemTrailerLinks)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="processingSteps" Type="Collection(KatalogService.ItemProcessingSteps)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="overallStatus" Type="KatalogService.ItemOverallStatus">
+          <ReferentialConstraint Property="ID" ReferencedProperty="item_ID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="genres" Type="Collection(KatalogService.ItemGenres)"/>
+        <NavigationProperty Name="people" Type="Collection(KatalogService.ItemPeople)"/>
+        <NavigationProperty Name="tags" Type="Collection(KatalogService.ItemTags)"/>
+        <Property Name="posterUrl" Type="Edm.String"/>
+        <Property Name="backdropUrl" Type="Edm.String"/>
+        <Property Name="runtimeMin" Type="Edm.Int32"/>
+        <Property Name="yearText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Series">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="type" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="255" Nullable="false"/>
+        <Property Name="sortTitle" Type="Edm.String" MaxLength="255"/>
+        <Property Name="year" Type="Edm.Int32"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="rating" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="durationMs" Type="Edm.Int64"/>
+        <NavigationProperty Name="parent" Type="KatalogService.Series">
+          <ReferentialConstraint Property="parent_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="parent_ID" Type="Edm.Guid"/>
+        <NavigationProperty Name="children" Type="Collection(KatalogService.Episodes)"/>
+        <Property Name="seasonNumber" Type="Edm.Int32"/>
+        <Property Name="episodeNumber" Type="Edm.Int32"/>
+        <Property Name="tagline" Type="Edm.String" MaxLength="500"/>
+        <NavigationProperty Name="externalIds" Type="Collection(KatalogService.ItemExternalIds)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artwork" Type="Collection(KatalogService.ItemArtwork)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artworkData" Type="Collection(KatalogService.ItemArtworkData)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="assets" Type="Collection(KatalogService.PlaybackAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="subtitles" Type="Collection(KatalogService.SubtitleAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="segments" Type="Collection(KatalogService.MediaSegments)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="trailerLinks" Type="Collection(KatalogService.ItemTrailerLinks)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="processingSteps" Type="Collection(KatalogService.ItemProcessingSteps)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="overallStatus" Type="KatalogService.ItemOverallStatus">
+          <ReferentialConstraint Property="ID" ReferencedProperty="item_ID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="genres" Type="Collection(KatalogService.ItemGenres)"/>
+        <NavigationProperty Name="people" Type="Collection(KatalogService.ItemPeople)"/>
+        <NavigationProperty Name="tags" Type="Collection(KatalogService.ItemTags)"/>
+        <Property Name="posterUrl" Type="Edm.String"/>
+        <Property Name="backdropUrl" Type="Edm.String"/>
+        <Property Name="runtimeMin" Type="Edm.Int32"/>
+        <Property Name="yearText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Episodes">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="type" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="255" Nullable="false"/>
+        <Property Name="sortTitle" Type="Edm.String" MaxLength="255"/>
+        <Property Name="year" Type="Edm.Int32"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="rating" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="durationMs" Type="Edm.Int64"/>
+        <NavigationProperty Name="parent" Type="KatalogService.Episodes">
+          <ReferentialConstraint Property="parent_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="parent_ID" Type="Edm.Guid"/>
+        <NavigationProperty Name="children" Type="Collection(KatalogService.Episodes)"/>
+        <Property Name="seasonNumber" Type="Edm.Int32"/>
+        <Property Name="episodeNumber" Type="Edm.Int32"/>
+        <Property Name="tagline" Type="Edm.String" MaxLength="500"/>
+        <NavigationProperty Name="externalIds" Type="Collection(KatalogService.ItemExternalIds)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artwork" Type="Collection(KatalogService.ItemArtwork)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artworkData" Type="Collection(KatalogService.ItemArtworkData)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="assets" Type="Collection(KatalogService.PlaybackAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="subtitles" Type="Collection(KatalogService.SubtitleAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="segments" Type="Collection(KatalogService.MediaSegments)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="trailerLinks" Type="Collection(KatalogService.ItemTrailerLinks)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="processingSteps" Type="Collection(KatalogService.ItemProcessingSteps)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="overallStatus" Type="KatalogService.ItemOverallStatus">
+          <ReferentialConstraint Property="ID" ReferencedProperty="item_ID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="genres" Type="Collection(KatalogService.ItemGenres)"/>
+        <NavigationProperty Name="people" Type="Collection(KatalogService.ItemPeople)"/>
+        <NavigationProperty Name="tags" Type="Collection(KatalogService.ItemTags)"/>
+        <Property Name="posterUrl" Type="Edm.String"/>
+        <Property Name="backdropUrl" Type="Edm.String"/>
+        <Property Name="runtimeMin" Type="Edm.Int32"/>
+        <Property Name="yearText" Type="Edm.String"/>
+        <Property Name="hasIntro" Type="Edm.Boolean"/>
+        <Property Name="hasCredits" Type="Edm.Boolean"/>
+        <Property Name="hasRecap" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="Albums">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="type" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="255" Nullable="false"/>
+        <Property Name="sortTitle" Type="Edm.String" MaxLength="255"/>
+        <Property Name="year" Type="Edm.Int32"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="rating" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="durationMs" Type="Edm.Int64"/>
+        <NavigationProperty Name="parent" Type="KatalogService.Albums" Partner="children">
+          <ReferentialConstraint Property="parent_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="parent_ID" Type="Edm.Guid"/>
+        <NavigationProperty Name="children" Type="Collection(KatalogService.Albums)" Partner="parent"/>
+        <Property Name="seasonNumber" Type="Edm.Int32"/>
+        <Property Name="episodeNumber" Type="Edm.Int32"/>
+        <Property Name="tagline" Type="Edm.String" MaxLength="500"/>
+        <NavigationProperty Name="externalIds" Type="Collection(KatalogService.ItemExternalIds)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artwork" Type="Collection(KatalogService.ItemArtwork)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="artworkData" Type="Collection(KatalogService.ItemArtworkData)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="assets" Type="Collection(KatalogService.PlaybackAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="subtitles" Type="Collection(KatalogService.SubtitleAssets)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="segments" Type="Collection(KatalogService.MediaSegments)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="trailerLinks" Type="Collection(KatalogService.ItemTrailerLinks)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="processingSteps" Type="Collection(KatalogService.ItemProcessingSteps)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="overallStatus" Type="KatalogService.ItemOverallStatus">
+          <ReferentialConstraint Property="ID" ReferencedProperty="item_ID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="genres" Type="Collection(KatalogService.ItemGenres)"/>
+        <NavigationProperty Name="people" Type="Collection(KatalogService.ItemPeople)"/>
+        <NavigationProperty Name="tags" Type="Collection(KatalogService.ItemTags)"/>
+        <Property Name="posterUrl" Type="Edm.String"/>
+        <Property Name="backdropUrl" Type="Edm.String"/>
+        <Property Name="runtimeMin" Type="Edm.Int32"/>
+        <Property Name="yearText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ItemArtworkData">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="item" Type="KatalogService.Items" Nullable="false" Partner="artworkData">
+          <ReferentialConstraint Property="item_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="item_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="kind" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="contentType" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="bytes" Type="Edm.Binary"/>
+        <Property Name="fetchedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+      </EntityType>
+      <Annotations Target="KatalogService.Items">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Item"/>
+            <PropertyValue Property="TypeNamePlural" String="Items"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="title"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="type"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="ImageUrl" Path="posterUrl"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>type</PropertyPath>
+            <PropertyPath>year</PropertyPath>
+            <PropertyPath>rating</PropertyPath>
+            <PropertyPath>overallStatus/overallStatus</PropertyPath>
+            <PropertyPath>genres/genre/name</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="posterUrl"/>
+              <PropertyValue Property="Label" String=" "/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="title"/>
+              <PropertyValue Property="Label" String="Title"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="type"/>
+              <PropertyValue Property="Label" String="Type"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="yearText"/>
+              <PropertyValue Property="Label" String="Year"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="rating"/>
+              <PropertyValue Property="Label" String="Rating"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="overallStatus/overallStatus"/>
+              <PropertyValue Property="Label" String="Status"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="createdAt"/>
+              <PropertyValue Property="Label" String="Added"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#About"/>
+              <PropertyValue Property="Label" String="About"/>
+              <PropertyValue Property="ID" String="About"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="genres/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Genres"/>
+              <PropertyValue Property="ID" String="Genres"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="people/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Cast &amp; Crew"/>
+              <PropertyValue Property="ID" String="Cast"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="assets/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Files"/>
+              <PropertyValue Property="ID" String="Files"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="subtitles/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Subtitles"/>
+              <PropertyValue Property="ID" String="Subtitles"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="segments/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Segments"/>
+              <PropertyValue Property="ID" String="Segments"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="externalIds/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Links"/>
+              <PropertyValue Property="ID" String="Links"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="processingSteps/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Pipeline"/>
+              <PropertyValue Property="ID" String="Pipeline"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Metadata"/>
+              <PropertyValue Property="Label" String="Metadata"/>
+              <PropertyValue Property="ID" String="Metadata"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="About">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="tagline"/>
+                  <PropertyValue Property="Label" String="Tagline"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="description"/>
+                  <PropertyValue Property="Label" String="Overview"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Metadata">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="createdAt"/>
+                  <PropertyValue Property="Label" String="Added"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="modifiedAt"/>
+                  <PropertyValue Property="Label" String="Modified"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/Items">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/type">
+        <Annotation Term="Common.Label" String="Type"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/title">
+        <Annotation Term="Common.Label" String="Title"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/year">
+        <Annotation Term="Common.IsCalendarYear" Bool="true"/>
+        <Annotation Term="Common.Label" String="Year"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/description">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/rating">
+        <Annotation Term="Common.Label" String="Rating"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/tagline">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/posterUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/backdropUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/runtimeMin">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Items/yearText">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ScanJobs">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Scan job"/>
+            <PropertyValue Property="TypeNamePlural" String="Scan jobs"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="source"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="status"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>source</PropertyPath>
+            <PropertyPath>status</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="source"/>
+              <PropertyValue Property="Label" String="Source"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="status"/>
+              <PropertyValue Property="Label" String="Status"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="startedAt"/>
+              <PropertyValue Property="Label" String="Started At"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="finishedAt"/>
+              <PropertyValue Property="Label" String="Finished At"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="filesSeen"/>
+              <PropertyValue Property="Label" String="Files Seen"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="itemsInserted"/>
+              <PropertyValue Property="Label" String="Items Inserted"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="itemsUpdated"/>
+              <PropertyValue Property="Label" String="Items Updated"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Run"/>
+              <PropertyValue Property="Label" String="Run"/>
+              <PropertyValue Property="ID" String="Run"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Counts"/>
+              <PropertyValue Property="Label" String="Counts"/>
+              <PropertyValue Property="ID" String="Counts"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Error"/>
+              <PropertyValue Property="Label" String="Error"/>
+              <PropertyValue Property="ID" String="Error"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Run">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ID"/>
+                  <PropertyValue Property="Label" String="ID"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="source"/>
+                  <PropertyValue Property="Label" String="Source"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="status"/>
+                  <PropertyValue Property="Label" String="Status"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="startedAt"/>
+                  <PropertyValue Property="Label" String="Started At"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="finishedAt"/>
+                  <PropertyValue Property="Label" String="Finished At"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Counts">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="filesSeen"/>
+                  <PropertyValue Property="Label" String="Files Seen"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="itemsInserted"/>
+                  <PropertyValue Property="Label" String="Items Inserted"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="itemsUpdated"/>
+                  <PropertyValue Property="Label" String="Items Updated"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Error">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="errorMessage"/>
+                  <PropertyValue Property="Label" String="Error"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="startedAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/ScanJobs">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="startedAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.ScanJobs/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ScanJobs/errorMessage">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Genres/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Genres/name">
+        <Annotation Term="Common.Label" String="Genre"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="Genres"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="name"/>
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.People/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemGenres">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Genre"/>
+            <PropertyValue Property="TypeNamePlural" String="Genres"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="genre/name"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="genre/name"/>
+              <PropertyValue Property="Label" String="Genre"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="genre/name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/ItemGenres">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="genre/name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemGenres/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemPeople">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Cast Member"/>
+            <PropertyValue Property="TypeNamePlural" String="Cast &amp; Crew"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="person/name"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="role"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="role"/>
+              <PropertyValue Property="Label" String="Role"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="person/name"/>
+              <PropertyValue Property="Label" String="Name"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="role"/>
+                </Record>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="person/name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/ItemPeople">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="role"/>
+                </Record>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="person/name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemPeople/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTags/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemArtwork/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemExternalIds">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="External Link"/>
+            <PropertyValue Property="TypeNamePlural" String="Links"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="externalId"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="source"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="source"/>
+              <PropertyValue Property="Label" String="Source"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="externalId"/>
+              <PropertyValue Property="Label" String="ID"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="source"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/ItemExternalIds">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="source"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemExternalIds/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.PlaybackAssets">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="File"/>
+            <PropertyValue Property="TypeNamePlural" String="Files"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="path"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="kind"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="kind"/>
+              <PropertyValue Property="Label" String="Kind"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="path"/>
+              <PropertyValue Property="Label" String="Path"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="codec"/>
+              <PropertyValue Property="Label" String="Codec"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="resolution"/>
+              <PropertyValue Property="Label" String="Resolution"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="bitrateKbps"/>
+              <PropertyValue Property="Label" String="Bitrate (kbps)"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="sizeMB"/>
+              <PropertyValue Property="Label" String="Size (MB)"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="isPrimary"/>
+              <PropertyValue Property="Label" String="Primary"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.PlaybackAssets/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.PlaybackAssets/sizeMB">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.SubtitleAssets">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Subtitle"/>
+            <PropertyValue Property="TypeNamePlural" String="Subtitles"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="label"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="lang"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="label"/>
+              <PropertyValue Property="Label" String="Track"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="lang"/>
+              <PropertyValue Property="Label" String="Language"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="format"/>
+              <PropertyValue Property="Label" String="Format"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="isDefault"/>
+              <PropertyValue Property="Label" String="Default"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.SubtitleAssets/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.MediaSegments">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Segment"/>
+            <PropertyValue Property="TypeNamePlural" String="Segments"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="kind"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="source"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="kind"/>
+              <PropertyValue Property="Label" String="Kind"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="startMs"/>
+              <PropertyValue Property="Label" String="Start (ms)"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="endMs"/>
+              <PropertyValue Property="Label" String="End (ms)"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="source"/>
+              <PropertyValue Property="Label" String="Source"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="confidence"/>
+              <PropertyValue Property="Label" String="Confidence"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="label"/>
+              <PropertyValue Property="Label" String="Detail"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="startMs"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/MediaSegments">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="startMs"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.MediaSegments/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.MediaSegments/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.MediaSegments/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.MediaSegments/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.MediaSegments/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemChapters/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemChapters/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemChapters/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemChapters/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemChapters/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTrailerLinks">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Trailer"/>
+            <PropertyValue Property="TypeNamePlural" String="Trailers"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="title"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="site"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="title"/>
+              <PropertyValue Property="Label" String="Title"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="site"/>
+              <PropertyValue Property="Label" String="Site"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="url"/>
+              <PropertyValue Property="Label" String="URL"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="durationSec"/>
+              <PropertyValue Property="Label" String="Duration (s)"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="publishedAt"/>
+              <PropertyValue Property="Label" String="Published"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="downloadedAt"/>
+              <PropertyValue Property="Label" String="Downloaded"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="localPath"/>
+              <PropertyValue Property="Label" String="Local Path"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="publishedAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/ItemTrailerLinks">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="publishedAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTrailerLinks/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTrailerLinks/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTrailerLinks/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTrailerLinks/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTrailerLinks/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemTrailerLinks/url">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemProcessingSteps">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Processing step"/>
+            <PropertyValue Property="TypeNamePlural" String="Pipeline"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="step"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="status"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>status</PropertyPath>
+            <PropertyPath>step</PropertyPath>
+            <PropertyPath>modifiedAt</PropertyPath>
+            <PropertyPath>item/type</PropertyPath>
+            <PropertyPath>item/title</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="item/title"/>
+              <PropertyValue Property="Label" String="Item"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="item/type"/>
+              <PropertyValue Property="Label" String="Type"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="step"/>
+              <PropertyValue Property="Label" String="Step"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="status"/>
+              <PropertyValue Property="Label" String="Status"/>
+              <PropertyValue Property="Criticality" Path="statusCriticality"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="attempts"/>
+              <PropertyValue Property="Label" String="Attempts"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="startedAt"/>
+              <PropertyValue Property="Label" String="Started"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="finishedAt"/>
+              <PropertyValue Property="Label" String="Finished"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="modifiedAt"/>
+              <PropertyValue Property="Label" String="Modified"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="error"/>
+              <PropertyValue Property="Label" String="Error"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="modifiedAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/ItemProcessingSteps">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="modifiedAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemProcessingSteps/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemProcessingSteps/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemProcessingSteps/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemProcessingSteps/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemProcessingSteps/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemProcessingSteps/statusCriticality">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/ItemOverallStatus">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemOverallStatus/overallStatus">
+        <Annotation Term="Common.Label" String="Pipeline status"/>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/EnrichmentStatusCodes">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EnrichmentStatusCodes/code">
+        <Annotation Term="Common.Label" String="Status"/>
+      </Annotations>
+      <Annotations Target="KatalogService.EnrichmentStatusCodes/name">
+        <Annotation Term="Common.Label" String="Status"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Setting"/>
+            <PropertyValue Property="TypeNamePlural" String="Settings"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="key"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="valueText"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>key</PropertyPath>
+            <PropertyPath>valueType</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="key"/>
+              <PropertyValue Property="Label" String="Key"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="valueText"/>
+              <PropertyValue Property="Label" String="Value"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="valueType"/>
+              <PropertyValue Property="Label" String="Type"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="description"/>
+              <PropertyValue Property="Label" String="Description"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="modifiedAt"/>
+              <PropertyValue Property="Label" String="Modified"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#General"/>
+              <PropertyValue Property="Label" String="Setting"/>
+              <PropertyValue Property="ID" String="General"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Audit"/>
+              <PropertyValue Property="Label" String="Audit"/>
+              <PropertyValue Property="ID" String="Audit"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="General">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="key"/>
+                  <PropertyValue Property="Label" String="Key"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="valueText"/>
+                  <PropertyValue Property="Label" String="Value"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="valueType"/>
+                  <PropertyValue Property="Label" String="Type"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="description"/>
+                  <PropertyValue Property="Label" String="Description"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Audit">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ID"/>
+                  <PropertyValue Property="Label" String="ID"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="createdAt"/>
+                  <PropertyValue Property="Label" String="Created At"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="modifiedAt"/>
+                  <PropertyValue Property="Label" String="Modified"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="key"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/Settings">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="key"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings/key">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Settings/description">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Movie"/>
+            <PropertyValue Property="TypeNamePlural" String="Movies"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="title"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="tagline"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="ImageUrl" Path="posterUrl"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>title</PropertyPath>
+            <PropertyPath>year</PropertyPath>
+            <PropertyPath>rating</PropertyPath>
+            <PropertyPath>overallStatus/overallStatus</PropertyPath>
+            <PropertyPath>genres/genre/name</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="posterUrl"/>
+              <PropertyValue Property="Label" String=" "/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="title"/>
+              <PropertyValue Property="Label" String="Title"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="yearText"/>
+              <PropertyValue Property="Label" String="Year"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="rating"/>
+              <PropertyValue Property="Label" String="Rating"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="runtimeMin"/>
+              <PropertyValue Property="Label" String="Runtime (min)"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="overallStatus/overallStatus"/>
+              <PropertyValue Property="Label" String="Status"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="createdAt"/>
+              <PropertyValue Property="Label" String="Added"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#HeaderStats"/>
+              <PropertyValue Property="Label" String="At a glance"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#About"/>
+              <PropertyValue Property="Label" String="About"/>
+              <PropertyValue Property="ID" String="About"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="genres/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Genres"/>
+              <PropertyValue Property="ID" String="Genres"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="people/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Cast &amp; Crew"/>
+              <PropertyValue Property="ID" String="Cast"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="assets/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Files"/>
+              <PropertyValue Property="ID" String="Files"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="subtitles/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Subtitles"/>
+              <PropertyValue Property="ID" String="Subtitles"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="segments/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Segments"/>
+              <PropertyValue Property="ID" String="Segments"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="trailerLinks/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Trailers"/>
+              <PropertyValue Property="ID" String="Trailers"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="externalIds/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Links"/>
+              <PropertyValue Property="ID" String="Links"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="processingSteps/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Pipeline"/>
+              <PropertyValue Property="ID" String="Pipeline"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Identifiers"/>
+              <PropertyValue Property="Label" String="Identifiers"/>
+              <PropertyValue Property="ID" String="Identifiers"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Metadata"/>
+              <PropertyValue Property="Label" String="Metadata"/>
+              <PropertyValue Property="ID" String="Metadata"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="HeaderStats">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="yearText"/>
+                  <PropertyValue Property="Label" String="Year"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="rating"/>
+                  <PropertyValue Property="Label" String="Rating"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="runtimeMin"/>
+                  <PropertyValue Property="Label" String="Runtime (min)"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="About">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="tagline"/>
+                  <PropertyValue Property="Label" String="Tagline"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="description"/>
+                  <PropertyValue Property="Label" String="Overview"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Identifiers">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ID"/>
+                  <PropertyValue Property="Label" String="Internal ID"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Metadata">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="createdAt"/>
+                  <PropertyValue Property="Label" String="Added"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="modifiedAt"/>
+                  <PropertyValue Property="Label" String="Modified"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="sortTitle"/>
+                  <PropertyValue Property="Label" String="Sort Title"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/Movies">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/title">
+        <Annotation Term="Common.Label" String="Title"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/year">
+        <Annotation Term="Common.IsCalendarYear" Bool="true"/>
+        <Annotation Term="Common.Label" String="Year"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/description">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/rating">
+        <Annotation Term="Common.Label" String="Rating"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/tagline">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/posterUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/backdropUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/runtimeMin">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Movies/yearText">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Show"/>
+            <PropertyValue Property="TypeNamePlural" String="Shows"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="title"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="tagline"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="ImageUrl" Path="posterUrl"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>title</PropertyPath>
+            <PropertyPath>year</PropertyPath>
+            <PropertyPath>rating</PropertyPath>
+            <PropertyPath>overallStatus/overallStatus</PropertyPath>
+            <PropertyPath>genres/genre/name</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="posterUrl"/>
+              <PropertyValue Property="Label" String=" "/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="title"/>
+              <PropertyValue Property="Label" String="Title"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="yearText"/>
+              <PropertyValue Property="Label" String="Year"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="rating"/>
+              <PropertyValue Property="Label" String="Rating"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="overallStatus/overallStatus"/>
+              <PropertyValue Property="Label" String="Status"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="createdAt"/>
+              <PropertyValue Property="Label" String="Added"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#HeaderStats"/>
+              <PropertyValue Property="Label" String="At a glance"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#About"/>
+              <PropertyValue Property="Label" String="About"/>
+              <PropertyValue Property="ID" String="About"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="children/@UI.PresentationVariant"/>
+              <PropertyValue Property="Label" String="Episodes"/>
+              <PropertyValue Property="ID" String="Episodes"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="genres/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Genres"/>
+              <PropertyValue Property="ID" String="Genres"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="people/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Cast &amp; Crew"/>
+              <PropertyValue Property="ID" String="Cast"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="trailerLinks/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Trailers"/>
+              <PropertyValue Property="ID" String="Trailers"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="externalIds/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Links"/>
+              <PropertyValue Property="ID" String="Links"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="processingSteps/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Pipeline"/>
+              <PropertyValue Property="ID" String="Pipeline"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Identifiers"/>
+              <PropertyValue Property="Label" String="Identifiers"/>
+              <PropertyValue Property="ID" String="Identifiers"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Metadata"/>
+              <PropertyValue Property="Label" String="Metadata"/>
+              <PropertyValue Property="ID" String="Metadata"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="HeaderStats">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="yearText"/>
+                  <PropertyValue Property="Label" String="Year"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="rating"/>
+                  <PropertyValue Property="Label" String="Rating"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="About">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="tagline"/>
+                  <PropertyValue Property="Label" String="Tagline"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="description"/>
+                  <PropertyValue Property="Label" String="Overview"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Identifiers">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ID"/>
+                  <PropertyValue Property="Label" String="Internal ID"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Metadata">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="createdAt"/>
+                  <PropertyValue Property="Label" String="Added"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="modifiedAt"/>
+                  <PropertyValue Property="Label" String="Modified"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/Series">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/title">
+        <Annotation Term="Common.Label" String="Title"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/year">
+        <Annotation Term="Common.IsCalendarYear" Bool="true"/>
+        <Annotation Term="Common.Label" String="Year"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/description">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/rating">
+        <Annotation Term="Common.Label" String="Rating"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/tagline">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/posterUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/backdropUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/runtimeMin">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Series/yearText">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Episode"/>
+            <PropertyValue Property="TypeNamePlural" String="Episodes"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="title"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="yearText"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="ImageUrl" Path="posterUrl"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="seasonNumber"/>
+              <PropertyValue Property="Label" String="Season"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="episodeNumber"/>
+              <PropertyValue Property="Label" String="Ep"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="title"/>
+              <PropertyValue Property="Label" String="Title"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="runtimeMin"/>
+              <PropertyValue Property="Label" String="Runtime"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="hasIntro"/>
+              <PropertyValue Property="Label" String="Intro"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="hasCredits"/>
+              <PropertyValue Property="Label" String="Credits"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="hasRecap"/>
+              <PropertyValue Property="Label" String="Recap"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="seasonNumber"/>
+                </Record>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="episodeNumber"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="GroupBy">
+              <Collection>
+                <PropertyPath>seasonNumber</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#EpisodeStats"/>
+              <PropertyValue Property="Label" String="At a glance"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#EpisodeAbout"/>
+              <PropertyValue Property="Label" String="About"/>
+              <PropertyValue Property="ID" String="About"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="assets/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Files"/>
+              <PropertyValue Property="ID" String="Files"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="subtitles/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Subtitles"/>
+              <PropertyValue Property="ID" String="Subtitles"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="segments/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Segments"/>
+              <PropertyValue Property="ID" String="Segments"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="processingSteps/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Pipeline"/>
+              <PropertyValue Property="ID" String="Pipeline"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#EpisodeMetadata"/>
+              <PropertyValue Property="Label" String="Metadata"/>
+              <PropertyValue Property="ID" String="Metadata"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="EpisodeStats">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="seasonNumber"/>
+                  <PropertyValue Property="Label" String="Season"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="episodeNumber"/>
+                  <PropertyValue Property="Label" String="Episode"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="runtimeMin"/>
+                  <PropertyValue Property="Label" String="Runtime (min)"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="hasIntro"/>
+                  <PropertyValue Property="Label" String="Intro"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="hasCredits"/>
+                  <PropertyValue Property="Label" String="Credits"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="hasRecap"/>
+                  <PropertyValue Property="Label" String="Recap"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="EpisodeAbout">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="description"/>
+                  <PropertyValue Property="Label" String="Overview"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="EpisodeMetadata">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="createdAt"/>
+                  <PropertyValue Property="Label" String="Added"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="modifiedAt"/>
+                  <PropertyValue Property="Label" String="Modified"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/Episodes">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="seasonNumber"/>
+                </Record>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="episodeNumber"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="GroupBy">
+              <Collection>
+                <PropertyPath>seasonNumber</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/seasonNumber">
+        <Annotation Term="Common.Label" String="Season"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/episodeNumber">
+        <Annotation Term="Common.Label" String="Episode"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/posterUrl">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/backdropUrl">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/runtimeMin">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/yearText">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/hasIntro">
+        <Annotation Term="Common.Label" String="Intro"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/hasCredits">
+        <Annotation Term="Common.Label" String="Credits"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Episodes/hasRecap">
+        <Annotation Term="Common.Label" String="Recap"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Album"/>
+            <PropertyValue Property="TypeNamePlural" String="Albums"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="title"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="tagline"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="ImageUrl" Path="posterUrl"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>title</PropertyPath>
+            <PropertyPath>year</PropertyPath>
+            <PropertyPath>rating</PropertyPath>
+            <PropertyPath>genres/genre/name</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="posterUrl"/>
+              <PropertyValue Property="Label" String=" "/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="title"/>
+              <PropertyValue Property="Label" String="Title"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="yearText"/>
+              <PropertyValue Property="Label" String="Year"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="rating"/>
+              <PropertyValue Property="Label" String="Rating"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="createdAt"/>
+              <PropertyValue Property="Label" String="Added"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#About"/>
+              <PropertyValue Property="Label" String="About"/>
+              <PropertyValue Property="ID" String="About"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="genres/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Genres"/>
+              <PropertyValue Property="ID" String="Genres"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="people/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Credits"/>
+              <PropertyValue Property="ID" String="Credits"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="externalIds/@UI.LineItem"/>
+              <PropertyValue Property="Label" String="Links"/>
+              <PropertyValue Property="ID" String="Links"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Metadata"/>
+              <PropertyValue Property="Label" String="Metadata"/>
+              <PropertyValue Property="ID" String="Metadata"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="About">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="description"/>
+                  <PropertyValue Property="Label" String="Description"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Metadata">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="createdAt"/>
+                  <PropertyValue Property="Label" String="Added"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="modifiedAt"/>
+                  <PropertyValue Property="Label" String="Modified"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.EntityContainer/Albums">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="createdAt"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/title">
+        <Annotation Term="Common.Label" String="Title"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/year">
+        <Annotation Term="Common.IsCalendarYear" Bool="true"/>
+        <Annotation Term="Common.Label" String="Year"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/description">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/rating">
+        <Annotation Term="Common.Label" String="Rating"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/tagline">
+        <Annotation Term="UI.MultiLineText" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/posterUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/backdropUrl">
+        <Annotation Term="Core.IsURL" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/runtimeMin">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.Albums/yearText">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="KatalogService.ItemArtworkData/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: katalog-manager-api
+  namespace: zaentrum
+  labels:
+    app: katalog-manager-api
+spec:
+  type: ClusterIP
+  selector:
+    app: katalog-manager-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

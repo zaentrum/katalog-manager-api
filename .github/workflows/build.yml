@@ -1,0 +1,23 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # The CAP build (cds-maven-plugin) runs `cds build` via Node, so a
+      # Node toolchain has to be on PATH for the package phase.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: mvn -B -ntp -DskipTests package

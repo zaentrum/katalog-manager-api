@@ -1,0 +1,15 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: katalog-manager-api
+  namespace: zaentrum
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-platform
+  json: |
+    {
+      "title": "katalog-manager-api",
+      "schemaVersion": 38,
+      "panels": []
+    }

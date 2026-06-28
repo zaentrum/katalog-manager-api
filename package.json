@@ -1,0 +1,10 @@
+{
+  "name": "katalog-manager-api-cds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CDS tooling for katalog-manager-api (CAP Java)",
+  "license": "ISC",
+  "devDependencies": {
+    "@sap/cds-dk": "^9.6.1"
+  }
+}

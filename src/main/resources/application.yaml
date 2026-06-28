@@ -1,0 +1,101 @@
+server:
+  port: 8080
+  forward-headers-strategy: native
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# Spring Security is the single auth enforcement point — disable CAP's
+# built-in security filter chain (mock users / XSUAA / IAS).
+cds:
+  security:
+    authentication:
+      authConfig:
+        enabled: false
+
+# Resource server JWT validation. Override the issuer with the
+# SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI env var in non-default
+# environments.
+spring:
+  application:
+    name: katalog-manager-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI:https://sso.example.com/realms/example}
+
+# Download plane. Command side -> the gateway over REST; read side -> Kafka
+# projection into DownloadJobs.
+#
+# IMPORTANT: there is deliberately NO `spring.kafka` / `spring.ssl.bundle`
+# config here. Spring Boot resolves an SSL bundle eagerly at startup, so a
+# bundle pointing at a not-yet-present cert would crash the whole catalog
+# service (it did — CrashLoopBackOff, FileNotFoundException on user.crt).
+# Instead DownloadKafkaConfig builds the consumer factory + mTLS in Java,
+# gated on events-enabled=true, so nothing Kafka-related loads when the
+# feature is off. Flip events-enabled to true only once the gateway is
+# deployed AND the stube-katalog-manager cert is present in /etc/kafka-cert.
+download-gateway:
+  url: ${DOWNLOAD_GATEWAY_URL:}
+  events-enabled: ${DOWNLOAD_GATEWAY_EVENTS_ENABLED:false}
+  kafka:
+    brokers: ${KAFKA_BROKERS:}
+    group-id: ${KAFKA_GROUP_ID:stube-katalog-manager}
+    tls-cert: ${KAFKA_TLS_CERT:/etc/kafka-cert/user.crt}
+    tls-key: ${KAFKA_TLS_KEY:/etc/kafka-cert/user.key}
+    tls-ca: ${KAFKA_TLS_CA:/etc/kafka-cert/ca.crt}
+
+# Audience claim required on every token (set by the `audience-katalog`
+# protocol mapper on the upstream OIDC clients).
+katalog:
+  audience: ${KATALOG_AUDIENCE:katalog}
+
+# HMAC key shared with chino-api (auth.Signer); validates the
+# `?stream=` tokens that <img src> URLs carry on /api/artwork/**. Same
+# value as the chino-stream-signing k8s secret used by chino-api +
+# katalog-stream. Empty → stream-token verification is disabled and
+# /api/artwork falls back to bearer-only auth.
+stream:
+  signing-key: ${STREAM_SIGNING_KEY:}
+
+# NFS scanner root (PVC mounted at this path in the cluster).
+scanner:
+  nfs:
+    root: ${NFS_ROOT:/var/lib/katalog/media}
+
+# TMDB metadata enrichment. If TMDB_API_KEY is unset the client is disabled
+# and /api/enrich endpoints report tmdbEnabled=false.
+tmdb:
+  api-key: ${TMDB_API_KEY:}
+  language: ${TMDB_LANGUAGE:en-US}
+
+# oDownloader bridge. Configured via the in-cluster Service hostname so
+# we bypass the public route + oauth2-proxy; the daemon accepts a
+# static bearer token on its direct API port (see oDownloader's
+# TokenAuthenticationFilter). When ODOWNLOADER_API_TOKEN is unset the
+# whole integration is disabled — every public method on the client
+# short-circuits to a no-op + warning log line.
+odownloader:
+  url: ${ODOWNLOADER_API_URL:http://odownloader.cloud-nalet-odownloader.svc.cluster.local:8686}
+  token: ${ODOWNLOADER_API_TOKEN:}
+  poll-interval-seconds: ${ODOWNLOADER_POLL_INTERVAL_SECONDS:15}
+  timeout-minutes: ${ODOWNLOADER_TIMEOUT_MINUTES:60}
+  # Where finished downloads land inside katalog-packages. The
+  # @Scheduled poller writes here; the packager pod can pick them up.
+  inbox-root: ${ODOWNLOADER_INBOX_ROOT:/var/lib/katalog/packages/_inbox}
+
+---
+spring:
+  config.activate.on-profile: default
+  sql.init.platform: h2
+
+cds:
+  data-source.auto-config.enabled: true

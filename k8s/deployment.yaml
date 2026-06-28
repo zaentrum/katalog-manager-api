@@ -1,0 +1,198 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: katalog-manager-api
+  namespace: zaentrum
+  labels:
+    app: katalog-manager-api
+    value-stream: zaentrum
+    component: catalog
+    plane: write
+spec:
+  # 1-2 replicas. Manager-api is the sole writer with PDB; operator UI
+  # traffic is low. Start at 1; PDB+HPA can join later.
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: katalog-manager-api
+  template:
+    metadata:
+      labels:
+        app: katalog-manager-api
+        value-stream: zaentrum
+        component: catalog
+    spec:
+      serviceAccountName: katalog-manager-api
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: katalog-manager-api
+          image: zaentrum/katalog-manager-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: SERVER_PORT
+              value: "8080"
+
+            # Manager-api is API-only — no Fiori SPA bundled. The UI
+            # lives in the katalog-manager-ui repo (nginx static) and the
+            # console proxy serves both together. Leave the CAP index
+            # page enabled so curl-ing the root returns useful
+            # navigation during ops debugging.
+            - name: CDS_INDEX_PAGE_ENABLED
+              value: "true"
+
+            - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI
+              value: "https://sso.example.com/realms/example"
+            - name: KATALOG_AUDIENCE
+              value: "katalog"
+
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-db
+                  key: url
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-db
+                  key: user
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-db
+                  key: password
+
+            - name: KEYCLOAK_KATALOG_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-oidc
+                  key: client-id
+                  optional: true
+            - name: KEYCLOAK_KATALOG_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-oidc
+                  key: client-secret
+                  optional: true
+
+            - name: NFS_ROOT
+              value: "/var/lib/katalog/media"
+
+            - name: TMDB_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-tmdb
+                  key: api-key
+                  optional: true
+
+            # Point the trailer-ingestion bridge at the in-namespace download
+            # daemon, sharing the same odownloader-api token secret the gateway
+            # mints.
+            - name: ODOWNLOADER_API_URL
+              value: "http://odownloader.zaentrum.svc.cluster.local:8686"
+            - name: ODOWNLOADER_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: odownloader-api
+                  key: token
+                  optional: true
+
+            # Download plane. Command side -> the gateway over REST; read side
+            # -> consume stube.download.client.* into the DownloadJobs read
+            # model that backs the Fiori "Downloads" tile.
+            - name: DOWNLOAD_GATEWAY_URL
+              value: "http://download-gateway.zaentrum.svc.cluster.local:8080"
+            # Read-model consumer stays OFF until (a) the download-gateway is
+            # deployed (so there are events) and (b) the stube-katalog-manager
+            # cert is actually present in /etc/kafka-cert. Flip to "true" then.
+            # (The command side / tile work regardless; only the live job list
+            # depends on this.)
+            - name: DOWNLOAD_GATEWAY_EVENTS_ENABLED
+              value: "false"
+            - name: KAFKA_BROKERS
+              value: "platform-kafka-kafka-bootstrap.platform-event-streaming.svc:9093"
+            - name: KAFKA_GROUP_ID
+              value: "stube-katalog-manager"
+            - name: KAFKA_TLS_CA
+              value: "/etc/kafka-cert/ca.crt"
+            - name: KAFKA_TLS_CERT
+              value: "/etc/kafka-cert/user.crt"
+            - name: KAFKA_TLS_KEY
+              value: "/etc/kafka-cert/user.key"
+
+            - name: CHAPTERSDB_ENABLED
+              value: "false"
+
+            - name: STREAM_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chino-stream-signing
+                  key: key
+                  optional: true
+          volumeMounts:
+            # Read-only NFS source files — same PVC the legacy app used.
+            # Cluster-scoped PV is provisioned out-of-band; the PVC in
+            # this namespace binds to it.
+            - name: media
+              mountPath: /var/lib/katalog/media
+              readOnly: true
+            # Packages tree. RW because TrailerIngestionService writes
+            # finished downloads under `_inbox/{itemId}/`. The trailer
+            # ingestion poller needs write access here.
+            - name: packages
+              mountPath: /var/lib/katalog/packages
+            # Kafka mTLS client cert (stube-katalog-manager KafkaUser),
+            # provisioned by the deploy pipeline. Optional so the app
+            # still boots if the projection consumer is turned off.
+            - name: kafka-cert
+              mountPath: /etc/kafka-cert
+              readOnly: true
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 15
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              # Legacy katalog-app settled around 600-700 MB resident
+              # with one user editing; 1 Gi kept it under OOMKill for
+              # 45+ days. Same numbers here.
+              cpu: "1"
+              memory: 1Gi
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            # PVCs named `media` (read-only, the source library) and
+            # `packages` (read-write, packaged output) bind to cluster-scoped
+            # PVs provisioned out-of-band. Both are backed by NFS exports;
+            # provision them for your own environment.
+            claimName: media
+        - name: packages
+          persistentVolumeClaim:
+            claimName: packages
+        - name: kafka-cert
+          secret:
+            secretName: stube-katalog-manager
+            optional: true

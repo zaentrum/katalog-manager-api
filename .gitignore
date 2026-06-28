@@ -1,0 +1,28 @@
+# Maven
+target/
+.flattened-pom.xml
+*.versionsBackup
+
+# CAP / cds
+gen/
+node_modules/
+.cdsrc.json.private
+.env
+.env.local
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Playwright
+.playwright-cli/

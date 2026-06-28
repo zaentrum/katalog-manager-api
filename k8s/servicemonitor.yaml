@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: katalog-manager-api
+  namespace: zaentrum
+  labels:
+    app: katalog-manager-api
+spec:
+  selector:
+    matchLabels:
+      app: katalog-manager-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
